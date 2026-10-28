@@ -19,10 +19,14 @@ on/off, `V` record, Enter capture, Esc cancel. In Selection mode:
 | Key | Action |
 |---|---|
 | Arrow | Resize: move the nearest edge in that direction by 5 px |
-| Alt + Arrow | Move the whole area by 5 px |
-| Ctrl + (Alt +) Arrow | Same, 1 px steps |
-| Shift + (Alt +) Arrow | Same, all the way to the screen edge |
+| Shift + Arrow | Move the whole area by 5 px |
+| Ctrl + (Shift +) Arrow | Same, 1 px steps |
+| Alt + (Shift +) Arrow | Same, all the way to the screen edge |
 | R | Reset the area to the centre of the primary monitor |
+
+GNOME 51 itself uses Alt to move and Shift for the edge. This extension swaps
+them (Shift is the easier key to hold); the two masks at the top of
+`extension.js` switch it back.
 
 The edge being resized follows the last arrow pressed on that axis: Left or
 Right picks a horizontal edge, Up or Down a vertical one. Enter captures,
