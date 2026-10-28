@@ -56,6 +56,7 @@ GNOME Shell on Wayland cannot be restarted in place. Iterate in a nested (GNOME 
 shell instead, which opens as a window:
 
 ```sh
+sudo apt install mutter-dev-bin   # the devkit viewer; without it the nested shell has no screen
 make install
 ./test-nested.sh
 ```
