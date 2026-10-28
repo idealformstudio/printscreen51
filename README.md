@@ -33,16 +33,14 @@ Esc cancels, as before.
 ```sh
 git clone https://github.com/lsp1138/printscreen51
 cd printscreen51
-make install
+./install.sh                 # or: make install
 gnome-extensions enable printscreen51@lsp1138.github.io
 ```
 
-Without `make`, the two commands behind `make install` are:
-
-```sh
-gnome-extensions pack --force --extra-source=LICENSE .
-gnome-extensions install --force printscreen51@lsp1138.github.io.shell-extension.zip
-```
+`install.sh` installs a committed revision, never the working tree: `HEAD` by
+default, or any ref you name (`./install.sh v0.1`, `./install.sh origin/main`
+after a `git fetch`). It copies the files; the repo is never linked into the
+extensions directory, so an unfinished edit cannot reach the live shell.
 
 The running shell only learns about new extensions at login, so on Wayland
 log out and in once. If `enable` says the extension does not exist, add it
@@ -60,7 +58,7 @@ shell instead, which opens as a window:
 
 ```sh
 sudo apt install mutter-dev-bin   # the devkit viewer; without it the nested shell has no screen
-make install
+./install.sh
 ./test-nested.sh
 ```
 
