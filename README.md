@@ -61,7 +61,7 @@ make install
 ```
 
 This opens the nested shell as a window and then opens its screenshot
-overlay over D-Bus. Pressing Print inside the window would not do: the host
+overlay over D-Bus (`open-overlay.py`). Pressing Print inside the window would not do: the host
 desktop grabs Print first and shows its own, stock overlay. Errors from the real
 session show with:
 
