@@ -52,12 +52,12 @@ gsettings set org.gnome.shell enabled-extensions \
 
 ## Developing
 
-GNOME Shell on Wayland cannot be restarted in place. Iterate in a nested
+GNOME Shell on Wayland cannot be restarted in place. Iterate in a nested (GNOME 49+: "devkit")
 shell instead, which opens as a window:
 
 ```sh
 make install
-dbus-run-session -- gnome-shell --nested --wayland
+dbus-run-session -- gnome-shell --devkit
 ```
 
 Press Print inside that window to open the overlay. Errors from the real
