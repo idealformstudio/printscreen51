@@ -57,10 +57,12 @@ shell instead, which opens as a window:
 
 ```sh
 make install
-dbus-run-session -- gnome-shell --devkit
+./test-nested.sh
 ```
 
-Press Print inside that window to open the overlay. Errors from the real
+This opens the nested shell as a window and then opens its screenshot
+overlay over D-Bus. Pressing Print inside the window would not do: the host
+desktop grabs Print first and shows its own, stock overlay. Errors from the real
 session show with:
 
 ```sh
