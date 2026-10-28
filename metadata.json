@@ -2,6 +2,9 @@
   "uuid": "printscreen51@lsp1138.github.io",
   "name": "Printscreen 51",
   "description": "Keyboard control of the screenshot selection area, backported from GNOME 51: arrows resize, Alt+arrows move, Ctrl for 1 px steps, Shift to the screen edge, R resets.",
-  "shell-version": ["50"],
-  "url": "https://github.com/lsp1138/printscreen51"
+  "shell-version": [
+    "50"
+  ],
+  "url": "https://github.com/lsp1138/printscreen51",
+  "settings-schema": "org.gnome.shell.extensions.printscreen51"
 }

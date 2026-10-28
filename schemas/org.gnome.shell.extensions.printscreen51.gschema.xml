@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.printscreen51" path="/org/gnome/shell/extensions/printscreen51/">
+    <key name="step" type="i">
+      <default>20</default>
+      <range min="1" max="500"/>
+      <summary>Step in pixels for arrow keys</summary>
+      <description>How far an arrow key (or Alt+arrow) moves an edge or the whole selection.</description>
+    </key>
+    <key name="fine-step" type="i">
+      <default>1</default>
+      <range min="1" max="100"/>
+      <summary>Step in pixels with Ctrl held</summary>
+      <description>How far Ctrl+arrow (or Ctrl+Alt+arrow) moves an edge or the whole selection.</description>
+    </key>
+    <key name="force-selection" type="b">
+      <default>true</default>
+      <summary>Always open the overlay in Selection mode</summary>
+      <description>Stock GNOME restores the last capture type; keyboard use wants a fixed starting point.</description>
+    </key>
+  </schema>
+</schemalist>

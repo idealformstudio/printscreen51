@@ -16,9 +16,6 @@ import St from 'gi://St';
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
-const SELECTION_KEYBOARD_INCREMENT = 20; // GNOME 51 uses 5; too slow in practice
-const CTRL_SELECTION_KEYBOARD_INCREMENT = 1;
-
 function clamp(value, min, max) {
     return Math.min(Math.max(value, min), max);
 }
@@ -49,6 +46,9 @@ function directionForKey(symbol) {
 export default class Printscreen51Extension extends Extension {
     enable() {
         this._ui = Main.screenshotUI;
+        // Keys: step, fine-step, force-selection. Read at use time, so a
+        // change applies on the next key press without any signal handling.
+        this._settings = this.getSettings();
         this._resetSides();
 
         this._keyPressId = this._ui.connect('key-press-event',
@@ -59,7 +59,7 @@ export default class Printscreen51Extension extends Extension {
         // fixed starting point matters more, so always start in Selection.
         // open() sets visible last, after restoring the remembered type.
         this._visibleId = this._ui.connect('notify::visible', () => {
-            if (this._ui.visible)
+            if (this._ui.visible && this._settings.get_boolean('force-selection'))
                 this._ui._selectionButton.checked = true;
         });
     }
@@ -78,6 +78,7 @@ export default class Printscreen51Extension extends Extension {
             this._visibleId = null;
         }
         this._ui = null;
+        this._settings = null;
         this._currentSide = null;
         this._lastResizeDirection = null;
     }
@@ -117,14 +118,14 @@ export default class Printscreen51Extension extends Extension {
 
     _getIncrement(direction, modifier) {
         if (modifier & Clutter.ModifierType.CONTROL_MASK)
-            return CTRL_SELECTION_KEYBOARD_INCREMENT;
+            return this._settings.get_int('fine-step');
 
         if (modifier & Clutter.ModifierType.SHIFT_MASK) {
             const monitor = Main.layoutManager.primaryMonitor;
             return isVertical(direction) ? monitor.height : monitor.width;
         }
 
-        return SELECTION_KEYBOARD_INCREMENT;
+        return this._settings.get_int('step');
     }
 
     _resetArea() {

@@ -18,7 +18,7 @@ trap 'rm -rf "$tmp"' EXIT
 
 git -C "$here" rev-parse --verify --quiet "$ref^{commit}" >/dev/null \
   || { echo "no such commit: $ref" >&2; exit 1; }
-git -C "$here" archive "$ref" extension.js metadata.json LICENSE | tar -x -C "$tmp"
+git -C "$here" archive "$ref" extension.js prefs.js metadata.json LICENSE schemas | tar -x -C "$tmp"
 gnome-extensions pack --force --extra-source=LICENSE --out-dir="$tmp" "$tmp" >/dev/null
 gnome-extensions install --force "$tmp/$uuid.shell-extension.zip"
 echo "installed $uuid from $(git -C "$here" rev-parse --short "$ref") ($ref); log out and in to load it"

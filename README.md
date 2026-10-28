@@ -18,15 +18,42 @@ on/off, `V` record, Enter capture, Esc cancel. In Selection mode:
 
 | Key | Action |
 |---|---|
-| Arrow | Resize: move the nearest edge in that direction by 20 px |
-| Alt + Arrow | Move the whole area by 20 px |
-| Ctrl + (Alt +) Arrow | Same, 1 px steps |
+| Arrow | Resize: move the nearest edge in that direction by the step (default 20 px) |
+| Alt + Arrow | Move the whole area by the step (default 20 px) |
+| Ctrl + (Alt +) Arrow | Same, by the fine step (default 1 px) |
 | Shift + (Alt +) Arrow | Same, all the way to the screen edge |
 | R | Reset the area to the centre of the primary monitor |
 
 The edge being resized follows the last arrow pressed on that axis: Left or
 Right picks a horizontal edge, Up or Down a vertical one. Enter captures,
 Esc cancels, as before.
+
+## Settings
+
+Three keys, changed live (no logout):
+
+| Key | Default | Meaning |
+|---|---|---|
+| `step` | 20 | Pixels per arrow key press |
+| `fine-step` | 1 | Pixels per arrow key press with Ctrl held |
+| `force-selection` | true | Always open the overlay in Selection mode |
+
+Preferences dialog: `gnome-extensions prefs printscreen51@lsp1138.github.io`,
+or the Extensions app.
+
+From the terminal, pointing `gsettings` at the installed schema:
+
+```sh
+S="--schemadir $HOME/.local/share/gnome-shell/extensions/printscreen51@lsp1138.github.io/schemas"
+gsettings $S set org.gnome.shell.extensions.printscreen51 step 20
+gsettings $S set org.gnome.shell.extensions.printscreen51 fine-step 1
+gsettings $S set org.gnome.shell.extensions.printscreen51 force-selection true
+gsettings $S get org.gnome.shell.extensions.printscreen51 step
+```
+
+Known limitation, same as GNOME 51: with several monitors the selection can
+span monitors, and Shift jumps by the primary monitor's width or height.
+To be looked at later.
 
 ## Install
 
