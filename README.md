@@ -18,8 +18,8 @@ on/off, `V` record, Enter capture, Esc cancel. In Selection mode:
 
 | Key | Action |
 |---|---|
-| Arrow | Resize: move the nearest edge in that direction by 5 px |
-| Alt + Arrow | Move the whole area by 5 px |
+| Arrow | Resize: move the nearest edge in that direction by 20 px |
+| Alt + Arrow | Move the whole area by 20 px |
 | Ctrl + (Alt +) Arrow | Same, 1 px steps |
 | Shift + (Alt +) Arrow | Same, all the way to the screen edge |
 | R | Reset the area to the centre of the primary monitor |

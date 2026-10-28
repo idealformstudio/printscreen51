@@ -16,7 +16,7 @@ import St from 'gi://St';
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
-const SELECTION_KEYBOARD_INCREMENT = 5;
+const SELECTION_KEYBOARD_INCREMENT = 20; // GNOME 51 uses 5; too slow in practice
 const CTRL_SELECTION_KEYBOARD_INCREMENT = 1;
 
 function clamp(value, min, max) {
