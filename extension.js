@@ -19,12 +19,6 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 const SELECTION_KEYBOARD_INCREMENT = 5;
 const CTRL_SELECTION_KEYBOARD_INCREMENT = 1;
 
-// GNOME 51 moves with Alt and jumps to the edge with Shift. Swapped here:
-// Shift is the easier key to hold, and Alt is often remapped. To match
-// GNOME 51 exactly, exchange the two masks.
-const MOVE_MASK = Clutter.ModifierType.SHIFT_MASK;
-const EDGE_MASK = Clutter.ModifierType.MOD1_MASK;
-
 function clamp(value, min, max) {
     return Math.min(Math.max(value, min), max);
 }
@@ -113,7 +107,7 @@ export default class Printscreen51Extension extends Extension {
             return Clutter.EVENT_PROPAGATE;
 
         const increment = this._getIncrement(direction, modifier);
-        if (modifier & MOVE_MASK)
+        if (modifier & Clutter.ModifierType.MOD1_MASK)
             this._moveInDirection(direction, increment);
         else
             this._resizeInDirection(direction, increment);
@@ -125,7 +119,7 @@ export default class Printscreen51Extension extends Extension {
         if (modifier & Clutter.ModifierType.CONTROL_MASK)
             return CTRL_SELECTION_KEYBOARD_INCREMENT;
 
-        if (modifier & EDGE_MASK) {
+        if (modifier & Clutter.ModifierType.SHIFT_MASK) {
             const monitor = Main.layoutManager.primaryMonitor;
             return isVertical(direction) ? monitor.height : monitor.width;
         }
