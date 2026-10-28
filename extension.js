@@ -55,6 +55,13 @@ export default class Printscreen51Extension extends Extension {
             (_actor, event) => this._onKeyPress(event));
         this._closedId = this._ui.connect('closed',
             () => this._resetSides());
+        // The overlay remembers the last capture type. For keyboard use a
+        // fixed starting point matters more, so always start in Selection.
+        // open() sets visible last, after restoring the remembered type.
+        this._visibleId = this._ui.connect('notify::visible', () => {
+            if (this._ui.visible)
+                this._ui._selectionButton.checked = true;
+        });
     }
 
     disable() {
@@ -65,6 +72,10 @@ export default class Printscreen51Extension extends Extension {
         if (this._closedId) {
             this._ui.disconnect(this._closedId);
             this._closedId = null;
+        }
+        if (this._visibleId) {
+            this._ui.disconnect(this._visibleId);
+            this._visibleId = null;
         }
         this._ui = null;
         this._currentSide = null;

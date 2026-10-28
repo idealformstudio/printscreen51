@@ -11,7 +11,10 @@ mouse.
 
 ## Keys
 
-Open the overlay with Print and pick Selection (the `S` key). Then:
+Open the overlay with Print. It always starts in Selection mode (stock GNOME
+restores the last capture type; keyboard use wants a fixed starting point).
+GNOME's own keys still work: `S` selection, `C` screen, `W` window, `P` pointer
+on/off, `V` record, Enter capture, Esc cancel. In Selection mode:
 
 | Key | Action |
 |---|---|
