@@ -13,6 +13,15 @@
       <summary>Step in pixels with Ctrl held</summary>
       <description>How far Ctrl+arrow (or Ctrl+Alt+arrow) moves an edge or the whole selection.</description>
     </key>
+    <key name="resize-mode" type="s">
+      <choices>
+        <choice value="centre"/>
+        <choice value="edge"/>
+      </choices>
+      <default>'centre'</default>
+      <summary>What an arrow key does to the selection</summary>
+      <description>'centre': Right/Up grow and Left/Down shrink the selection around its centre. 'edge': the arrow moves the nearest edge in that direction, as in GNOME 51.</description>
+    </key>
     <key name="force-selection" type="b">
       <default>true</default>
       <summary>Always open the overlay in Selection mode</summary>

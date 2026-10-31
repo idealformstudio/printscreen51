@@ -110,8 +110,10 @@ export default class Printscreen51Extension extends Extension {
         const increment = this._getIncrement(direction, modifier);
         if (modifier & Clutter.ModifierType.MOD1_MASK)
             this._moveInDirection(direction, increment);
-        else
+        else if (this._settings.get_string('resize-mode') === 'edge')
             this._resizeInDirection(direction, increment);
+        else
+            this._scaleFromCentre(direction, increment);
 
         return Clutter.EVENT_STOP;
     }
@@ -209,6 +211,42 @@ export default class Printscreen51Extension extends Extension {
         selector._lastX = newLastX;
         selector._lastY = newLastY;
         this._lastResizeDirection = direction;
+
+        selector._updateSelectionRect();
+    }
+
+    // Right and Up grow the selection, Left and Down shrink it, both sides
+    // moving by half the increment so the centre stays put. An odd increment
+    // (the 1 px fine step) goes to the far side. Growing stops at the stage
+    // edge on each side; shrinking stops at a single pixel on the centre.
+    _scaleFromCentre(direction, increment) {
+        const selector = this._ui._areaSelector;
+        const vertical = isVertical(direction);
+        const grow = direction === St.DirectionType.RIGHT ||
+            direction === St.DirectionType.UP;
+        const near = Math.floor(increment / 2);
+        const far = increment - near;
+
+        let [start, last] = vertical
+            ? [selector._startY, selector._lastY]
+            : [selector._startX, selector._lastX];
+        const limit = (vertical ? selector.height : selector.width) - 1;
+
+        if (grow) {
+            start = clamp(start - near, 0, limit);
+            last = clamp(last + far, 0, limit);
+        } else {
+            const centre = Math.floor((start + last) / 2);
+            start += near;
+            last -= far;
+            if (start > last)
+                start = last = centre;
+        }
+
+        if (vertical)
+            [selector._startY, selector._lastY] = [start, last];
+        else
+            [selector._startX, selector._lastX] = [start, last];
 
         selector._updateSelectionRect();
     }

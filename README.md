@@ -18,24 +18,31 @@ on/off, `V` record, Enter capture, Esc cancel. In Selection mode:
 
 | Key | Action |
 |---|---|
-| Arrow | Resize: move the nearest edge in that direction by the step (default 20 px) |
+| Arrow | Resize around the centre: Right wider, Left narrower, Up taller, Down shorter, by the step (default 20 px) |
 | Alt + Arrow | Move the whole area by the step (default 20 px) |
 | Ctrl + (Alt +) Arrow | Same, by the fine step (default 1 px) |
 | Shift + (Alt +) Arrow | Same, all the way to the screen edge |
 | R | Reset the area to the centre of the primary monitor |
 
-The edge being resized follows the last arrow pressed on that axis: Left or
-Right picks a horizontal edge, Up or Down a vertical one. Enter captures,
-Esc cancels, as before.
+Both sides move by half the step, so the centre stays where it is; growing
+stops at the screen edge on each side and shrinking stops at a single pixel.
+Shift+Right or Shift+Up therefore fills the screen on that axis. Enter
+captures, Esc cancels, as before.
+
+The `resize-mode` setting switches the arrows to GNOME 51's own behaviour,
+`edge`: an arrow moves the nearest edge in that direction, and the edge being
+resized follows the last arrow pressed on that axis (Left or Right picks a
+horizontal edge, Up or Down a vertical one).
 
 ## Settings
 
-Three keys, changed live (no logout):
+Four keys, changed live (no logout):
 
 | Key | Default | Meaning |
 |---|---|---|
 | `step` | 20 | Pixels per arrow key press |
 | `fine-step` | 1 | Pixels per arrow key press with Ctrl held |
+| `resize-mode` | `centre` | `centre`: arrows grow and shrink around the centre; `edge`: arrows move the nearest edge |
 | `force-selection` | true | Always open the overlay in Selection mode |
 
 Preferences dialog: `gnome-extensions prefs printscreen51@lsp1138.github.io`,
