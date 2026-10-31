@@ -20,14 +20,15 @@ on/off, `V` record, Enter capture, Esc cancel. In Selection mode:
 |---|---|
 | Arrow | Resize around the centre: Right wider, Left narrower, Up taller, Down shorter, by the step (default 20 px) |
 | Alt + Arrow | Move the whole area by the step (default 20 px) |
-| Ctrl + (Alt +) Arrow | Same, by the fine step (default 1 px) |
-| Shift + (Alt +) Arrow | Same, all the way to the screen edge |
+| Ctrl + (Alt +) Arrow | Same, by the fine step (default 1 px per side) |
+| Shift + Arrow | Toggle: that edge (Left, Right, Up, Down) to the screen edge, and back where it was |
+| Shift + Alt + Arrow | Move the whole area to the screen edge |
 | R | Reset the area to the centre of the primary monitor |
 
-Both sides move by half the step, so the centre stays where it is; growing
-stops at the screen edge on each side and shrinking stops at a single pixel.
-Shift+Right or Shift+Up therefore fills the screen on that axis. Enter
-captures, Esc cancels, as before.
+Both sides move by half the step, so the centre stays where it is; the fine
+step moves each side by at least 1 px, so Ctrl changes the size by 2 px.
+Growing stops at the screen edge on each side and shrinking stops at a single
+pixel. Enter captures, Esc cancels, as before.
 
 The `resize-mode` setting switches the arrows to GNOME 51's own behaviour,
 `edge`: an arrow moves the nearest edge in that direction, and the edge being

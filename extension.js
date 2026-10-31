@@ -81,11 +81,42 @@ export default class Printscreen51Extension extends Extension {
         this._settings = null;
         this._currentSide = null;
         this._lastResizeDirection = null;
+        this._edgeBefore = null;
     }
 
     _resetSides() {
         this._currentSide = St.DirectionType.LEFT;
         this._lastResizeDirection = St.DirectionType.LEFT;
+        // Where each edge was before Shift+arrow sent it to the screen edge.
+        this._edgeBefore = new Map();
+    }
+
+    // Shift+arrow: the edge on that side goes to the screen edge; pressed
+    // again, it comes back to where it was.
+    _toggleEdge(direction) {
+        const selector = this._ui._areaSelector;
+        const prop = {
+            [St.DirectionType.LEFT]: '_startX',
+            [St.DirectionType.RIGHT]: '_lastX',
+            [St.DirectionType.UP]: '_startY',
+            [St.DirectionType.DOWN]: '_lastY',
+        }[direction];
+        const target = {
+            [St.DirectionType.LEFT]: 0,
+            [St.DirectionType.RIGHT]: selector.width - 1,
+            [St.DirectionType.UP]: 0,
+            [St.DirectionType.DOWN]: selector.height - 1,
+        }[direction];
+
+        const before = this._edgeBefore.get(direction);
+        if (selector[prop] === target && before !== undefined) {
+            selector[prop] = before;
+            this._edgeBefore.delete(direction);
+        } else {
+            this._edgeBefore.set(direction, selector[prop]);
+            selector[prop] = target;
+        }
+        selector._updateSelectionRect();
     }
 
     // Runs before the shell's own vfunc_key_press_event (signal handlers run
@@ -107,8 +138,14 @@ export default class Printscreen51Extension extends Extension {
         if (direction === null)
             return Clutter.EVENT_PROPAGATE;
 
+        const alt = modifier & Clutter.ModifierType.MOD1_MASK;
+        if (!alt && modifier & Clutter.ModifierType.SHIFT_MASK) {
+            this._toggleEdge(direction);
+            return Clutter.EVENT_STOP;
+        }
+
         const increment = this._getIncrement(direction, modifier);
-        if (modifier & Clutter.ModifierType.MOD1_MASK)
+        if (alt)
             this._moveInDirection(direction, increment);
         else if (this._settings.get_string('resize-mode') === 'edge')
             this._resizeInDirection(direction, increment);
@@ -216,16 +253,16 @@ export default class Printscreen51Extension extends Extension {
     }
 
     // Right and Up grow the selection, Left and Down shrink it, both sides
-    // moving by half the increment so the centre stays put. An odd increment
-    // (the 1 px fine step) goes to the far side. Growing stops at the stage
-    // edge on each side; shrinking stops at a single pixel on the centre.
+    // moving by half the increment (at least 1 px each, so the 1 px fine step
+    // changes the size by 2) and the centre stays put. Growing stops at the
+    // stage edge on each side; shrinking stops at a single pixel on the centre.
     _scaleFromCentre(direction, increment) {
         const selector = this._ui._areaSelector;
         const vertical = isVertical(direction);
         const grow = direction === St.DirectionType.RIGHT ||
             direction === St.DirectionType.UP;
-        const near = Math.floor(increment / 2);
-        const far = increment - near;
+        const near = Math.max(1, Math.floor(increment / 2));
+        const far = near;
 
         let [start, last] = vertical
             ? [selector._startY, selector._lastY]
